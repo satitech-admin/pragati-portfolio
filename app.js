@@ -35,22 +35,48 @@ $('#track').innerHTML=[0,1].map(i=>'<div aria-hidden="'+!!i+'">'+stack.map(s=>'<
 const filters=$('#filters'),more=$('#more')
 let category='All',limit=6
 function link(url,name){return url?'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>':''}
+const photos={"0":"https://unique-school-preview.vercel.app/school-media/campus/classroom-study.webp","6":"https://satitech-official.github.io/DS-Agro-website/resort/resort-aerial-three.webp","7":"https://images.pexels.com/photos/31280579/pexels-photo-31280579.jpeg?auto=compress&cs=tinysrgb&w=2200","8":"https://satitech-official.github.io/roof-and-more-website/images/official/commercial-office-project-01.jpg","9":"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=88","10":"https://satitech-official.github.io/trioak-furniture-website/images/real/living-room.jpg","11":"https://satitech-admin.github.io/celebrationPoint-cafe-website/assets/cpcake3.jpeg","14":"https://satitech-official.github.io/cafe-pachmarhi/cafe-04.jpg","15":"https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80","16":"https://images.pexels.com/photos/33466692/pexels-photo-33466692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=2000","17":"https://images.pexels.com/videos/30093012/pexels-photo-30093012.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920","18":"https://images.pexels.com/photos/36766850/pexels-photo-36766850.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1600"}
+const search=$('.search input')
 function render(){
-const selected=[0,19,2,9,17,4,...projects.map((_,i)=>i).filter(i=>![0,19,2,9,17,4].includes(i))].filter(i=>category==='All'||projects[i][1]===category)
+const order=[9,16,10,0,7,17]
+const selected=[...order,...projects.map((_,i)=>i).filter(i=>!order.includes(i))].filter(i=>(category==='All'||projects[i][1]===category)&&projects[i].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 $('#grid').innerHTML=selected.slice(0,limit).map(i=>{
 const [name,type,icon,info]=projects[i]
-return '<article><small><i class="fa-solid fa-'+icon+'"></i>'+type+'</small><h4>'+name+'</h4><p>'+info+'</p><div>'+link(sites[i],'View site')+link(sources[i],'GitHub')+(projects[i][4]?'<button data-id="'+i+'">Project details +</button>':'')+'</div></article>'
-}).join('')
+const cover='<div class="cover"><i class="fa-solid fa-'+icon+'"></i>'+(photos[i]?'<img loading="lazy" alt="" src="'+photos[i]+'" onerror="this.remove()">':'')+'</div>'
+return '<article>'+(sites[i]||sources[i]?'<a aria-label="Open '+name+'" target="_blank" rel="noopener" href="'+(sites[i]||sources[i])+'">'+cover+'</a>':cover)+'<small>'+type+'</small><h4>'+name+'</h4><p>'+info+'</p><div class="links">'+link(sites[i],'View site')+link(sources[i],'GitHub')+(projects[i][4]?'<button data-id="'+i+'">Project details +</button>':'')+'</div></article>'
+}).join('')||'<p>No projects match. Try another search or category.</p>'
 more.hidden=selected.length<=limit
 more.textContent='Show all '+selected.length+' projects ↓'
 }
-for(const s of new Set(['All',...projects.map(p=>p[1])])){
-let btn=document.createElement('button');filters.append(btn);btn.textContent=s;btn.setAttribute('aria-pressed',s===category)
-btn.onclick=()=>{category=s;limit=6;for(const b of filters.children)b.setAttribute('aria-pressed',b===btn);render()}
+search.oninput=()=>{limit=6;render()}
+function buttons(container,items,action){
+for(const s of items){
+let btn=document.createElement('button');container.append(btn);btn.textContent=s
+btn.onclick=()=>{for(const b of container.children)b.setAttribute('aria-pressed',b===btn);action(s)}
 }
+container.firstChild.click()
+}
+buttons(filters,new Set(['All',...projects.map(p=>p[1])]),s=>{category=s;limit=6;render()})
 more.onclick=()=>{limit=24;render();$('#grid article:nth-child(7) a')?.focus()}
 $('#grid').onclick=e=>{let p=projects[e.target.dataset.id];if(p){$('dialog div').innerHTML='<h4>'+p[0]+'</h4><p>'+p[4]+'</p><a href="mailto:pragatipardhi03@gmail.com?subject='+encodeURIComponent(p[0])+'">Ask about this project ↗</a>';dialog.showModal()}}
 $('dialog button').onclick=()=>dialog.close()
-render()
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-15% 0px -65%'})
-document.querySelectorAll('main section').forEach(s=>observer.observe(s))
+const skills={
+Overview:['Full-stack development','I connect responsive interfaces to APIs and databases, then test and deploy the application.','React,Node.js,PostgreSQL,AWS'],
+Frontend:['Web interfaces','I’ve built authentication screens, product filters and shopping carts that work across device sizes.','React,Next.js,TypeScript,JavaScript,HTML,CSS,Tailwind,Bootstrap,jQuery,Framer Motion,GSAP'],
+Backend:['APIs and databases','I’ve worked on school enquiry APIs, membership bookings and PDF billing.','Express,Node.js,PHP,Laravel,Python,Django,FastAPI,REST,JWT,PostgreSQL,MySQL,MongoDB,Java (basic)'],
+Cloud:['Cloud and tools','My media processing project uses AWS services to upload and convert video.','EC2,S3,Lambda,MediaConvert,Git,GitHub,Postman,VS Code']}
+buttons($('#tabs'),Object.keys(skills),key=>{
+const [name,desc,tech]=skills[key]
+$('#panel').innerHTML='<h4>'+name+'</h4><p>'+desc+'</p>'+tech.split(',').map(t=>'<span>'+t+'</span>').join('')
+})
+$('form').onsubmit=e=>{
+e.preventDefault()
+const d=new FormData(e.target)
+location.href='mailto:pragatipardhi03@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+d.get('sender'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('sender')+'\n'+d.get('email'))
+}
+function highlight(){
+let current='home'
+document.querySelectorAll('nav a').forEach(a=>{if($(a.hash).getBoundingClientRect().top<=150)current=a.hash.slice(1)})
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
