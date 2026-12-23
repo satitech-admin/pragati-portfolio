@@ -142,7 +142,7 @@ summary{grid-template-columns:24px 1fr 20px;gap:8px;padding:18px 0}summary span:
 @media(max-width:600px){#grid{grid-template-columns:1fr}.demoTop{font-size:9px}.desk{margin:18px 0}.deskHeader{font-size:18px}.session{gap:7px}.session time{font-size:10px;width:24%}.session strong{font-size:13px}.session button{width:61px;font-size:12px}.session span,#feedback,#days button{font-size:11px}.actions{gap:8px}.actions .pill{font-size:13px;padding:14px}.showcase{padding:20px 4%}.social{gap:16px}.bar{gap:9px}}
 @media(max-width:370px){header .pill{font-size:11px;padding:9px}.actions .pill{padding:12px 10px}.brand{font-size:14px}.session strong{font-size:12px}.desk{padding:14px 4%}.session button{width:54px}}
 @media(min-width:851px){h3{font-size:clamp(42px,4.6vw,68px);margin:12px 0 35px}h1 em{display:block}h1{font-size:clamp(76px,7.5vw,112px);line-height:.95}}
-@media(max-width:480px){h1{font-size:11.6vw}}
+@media(max-width:480px){h1{font-size:11.1vw}}
 @media(prefers-reduced-motion:reduce){.intro,.detail{animation:none}}
 #track:hover{animation-play-state:paused}
 
@@ -155,8 +155,8 @@ header{background:#faf8f2f5}
 .wrap{width:min(1240px,89%)}
 .intro{padding-block:28px 42px;gap:2%;grid-template-columns:1fr 1fr}
 .intro small:before{content:'';display:inline-block;width:29px;height:1px;vertical-align:middle;background:currentColor;margin-right:12px}
-h1{font-size:clamp(86px,9.7vw,150px);letter-spacing:-.09em;font-weight:700;line-height:.87;margin:30px 0}
-h1 em{font:italic 1.02em/.93 'DM Serif Display',Georgia;color:#e1431c;display:block;letter-spacing:-.065em}
+h1{font-size:clamp(86px,9.7vw,150px);letter-spacing:-.055em;font-weight:700;line-height:.97;margin:30px 0}
+h1 em{font:italic 1.02em/.93 'DM Serif Display',Georgia;color:#e1431c;display:block;letter-spacing:-.035em}
 h2{font-weight:600}
 p,.stats,.session time,.session span,#feedback,summary span{color:#504c48}
 .intro p a,.repo{color:var(--green);font-size:inherit;text-decoration:underline;text-underline-offset:4px}
