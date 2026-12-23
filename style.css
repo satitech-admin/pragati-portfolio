@@ -209,3 +209,45 @@ figcaption{position:static;gap:12px;margin-top:-12px}
 #demo{margin-top:24px;padding-top:28px}
 }
 @media(max-width:410px){.brand b{font-size:27px;width:26px}.brand{font-size:15px}.intro p{margin-bottom:12px}.intro .actions{margin-block:18px}}
+
+/* Kinetic typography and contour lines */
+.reading{position:absolute;bottom:-1px;width:100%;height:3px;background:#e1431c;transform-origin:left;transform:scaleX(0)}
+.loader{gap:16px;font-size:clamp(28px,5vw,64px)}
+.loader b{color:#e1431c;animation:wheel .85s ease-in-out}
+.loader span{color:var(--ink)}
+#home,footer{position:relative;isolation:isolate;overflow:clip}
+.current{position:absolute;pointer-events:none;z-index:-1;inset:0;width:100%;height:100%;fill:none;stroke:#ee5521;stroke-width:1.2;opacity:.22}
+.current g{transform-origin:center;animation:flow 11s ease-in-out infinite alternate}
+.current g+g{animation-duration:15s;animation-delay:-7s}
+#home{background:radial-gradient(ellipse at 78% 43%,#ffdecb88,transparent 43%),var(--paper)}
+.intro,#grid article{animation:none}
+.brand b{animation:wheel 18s linear infinite}
+.intro h1 span,.intro h1 em{animation:unfold .92s cubic-bezier(.2,.8,.22,1) .36s backwards}
+.intro h1 span{display:inline-block}
+.intro h1 em{animation-delay:.5s}
+.intro h2,.intro p,.intro .actions,.intro .social,#visual{animation:rise .7s .66s backwards}
+.intro p{animation-delay:.72s}.intro .actions{animation-delay:.8s}.intro .social{animation-delay:.9s}
+#visual{animation:arrive 1.2s .32s cubic-bezier(.19,1,.22,1) backwards}
+#panel span{animation:rise .38s backwards;animation-delay:calc(var(--n,0)*35ms)}
+#grid .cover{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+#grid article:hover .cover{transform:translateY(-5px);box-shadow:0 15px 26px -16px #551d104d}
+#experience article{border-left-color:transparent}
+#experience article:after{position:absolute;content:'';width:2px;top:15px;bottom:-30px;left:-2px;background:linear-gradient(#e1431c,#ddcaba);transform-origin:top}
+#experience article:last-child:after{bottom:0}
+#experience article.seen:after{animation:trace .95s ease-out}
+summary:after{transition:transform .4s}
+details[open] summary:after{content:'+';transform:rotate(45deg)}
+summary:hover strong{color:var(--green)}
+nav a:after{content:'';height:2px;position:absolute;inset:auto 0 -8px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .28s}
+nav a:hover:after,nav a.active:after{transform:scaleX(1)}
+dialog[open],details[open] .detail{animation:rise .38s ease-out}
+@keyframes wheel{to{transform:rotate(360deg)}}
+@keyframes trace{from{transform:scaleY(0)}}
+@keyframes unfold{from{clip-path:inset(0 0 100% 0);transform:translateY(25px);opacity:0}to{clip-path:inset(-30%);transform:none;opacity:1}}
+@keyframes arrive{from{opacity:0;transform:scale(.8) rotate(-14deg)}}
+@keyframes flow{from{transform:translate(-3%,4%) rotate(-4deg) scale(1.06)}to{transform:translate(3%,-5%) rotate(5deg) scale(1.14)}}
+@media(max-width:850px){.intro h1 em{display:inline-block}.current{opacity:.13}}
+@media(max-width:420px){.intro h1{font-size:11vw}}
+html.still,html.still *{animation:none!important;transition:none!important;scroll-behavior:auto}
+html.still .loader{display:none}
+html.still .strip{overflow:auto}

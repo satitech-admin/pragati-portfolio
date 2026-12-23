@@ -2,16 +2,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pragati Pardhi — Full-Stack Web Developer</title>
 <meta name="description" content="Pragati Pardhi, full-stack developer in Betul, India. Explore 24 projects, live demos, and ongoing website and social media work for YSDFI.">
-<link rel="stylesheet" href="style.css?v=42"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=motion5"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
 </head><body>
-<div class="loader" aria-hidden="true">P<span>.</span></div>
-<header><div class="wrap bar"><a class="brand" href="#home" aria-label="Pragati Pardhi home"><b aria-hidden="true">✳</b> Pragati Pardhi</a>
+<div class="loader" aria-hidden="true"><b>✳</b> <span>Pragati Pardhi</span></div>
+<header><div class="reading" aria-hidden="true"></div><div class="wrap bar"><a class="brand" href="#home" aria-label="Pragati Pardhi home"><b aria-hidden="true">✳</b> Pragati Pardhi</a>
 <nav id="navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#selected">Case studies</a><a href="#work">Projects</a><a href="#experience">Experience</a></nav>
 <a class="pill" href="#contact">Contact me ↗</a><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button></div></header>
 <main><section id="home"><div class="wrap intro">
 <div><small><i class="fa-solid fa-location-dot"></i> Betul, India</small>
-<h1>Pragati <em>Pardhi.</em></h1>
+<h1><span>Pragati</span> <em>Pardhi.</em></h1>
 <h2>Full-stack developer</h2>
 <p>I build web applications at Maa Sati Technologies and manage the website and social media for <a href="#ysdfi">YSDFI ↗</a>.</p>
 <div class="actions"><a class="pill" href="#selected">View work ↓</a><a class="pill outline" href="Pragati-Pardhi.pdf" download>Résumé <i class="fa-solid fa-download"></i></a></div>
@@ -47,11 +47,8 @@
 </main><footer id="contact"><div class="wrap block"><div class="split"><div><small>Get in touch</small><h3>Let's <em>talk.</em></h3><p>For developer roles, freelance work or website management, tell me about your team and what you’re building.</p><a href="mailto:pragatipardhi03@gmail.com">pragatipardhi03@gmail.com ↗</a><br><br><a href="tel:+916268220931">+91 62682 20931</a><div class="social"><a href="https://github.com/pragatipardhi03"><i class="fa-brands fa-github"></i> GitHub</a><a href="https://www.linkedin.com/in/pragati-pardhi-tech"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></div></div>
 <form id="contactForm"><label>Your name<input required name="sender" maxlength="80"></label><label>Email<input required type="email" name="email"></label><label>Message<textarea required name="message" maxlength="1200" rows="4"></textarea></label><button class="pill">Open email draft ↗</button></form></div><hr><div class="bar">© Pragati Pardhi <a href="#home">Back to top ↑</a></div></div></footer>
 <dialog><button aria-label="Close">×</button><div></div></dialog>
-<script src="app.js?v=orbit1"></script>
+<script src="app.js?v=motion5"></script>
 <script type="module">
-import {animate,inView} from 'https://esm.sh/framer-motion@12.23.12?bundle';
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-inView('.block',el=>{animate(el,{opacity:[0.35,1],y:[28,0]},{duration:.6})})
-animate('.stats div',{y:[12,0],opacity:[0,1]},{delay:.65,duration:.55})
-}
+import {animate} from 'https://esm.sh/framer-motion@12.23.12?bundle';
+window.motionReveal = el => animate(el,{opacity:[0.15,1],y:[28,0]},{duration:.58,ease:[.22,1,.36,1]})
 </script></body></html>

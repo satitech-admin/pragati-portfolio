@@ -198,7 +198,6 @@ function syncArt(){
  pause.textContent=moving?'Pause motion':'Play motion'
  if(visible&&moving&&!document.hidden)frame=requestAnimationFrame(loop)
 }
-pause.onclick=()=>{moving=!moving;syncArt()}
 $('#shape').onclick=()=>{
  form=(form+1)%3
  canvas.setAttribute('aria-label',names[form])
@@ -209,3 +208,56 @@ canvas.onpointerleave=()=>target=0
 document.addEventListener('visibilitychange',syncArt)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncArt()}).observe(canvas)
 syncArt()
+
+// The hero control also stops decorative motion throughout the page.
+const page=document.documentElement
+setTimeout(()=>$(".loader")?.remove(),1000)
+function applyMotion(){
+ page.classList.toggle('still',!moving)
+ if(!moving)document.getAnimations().forEach(a=>a.cancel())
+ syncArt()
+}
+pause.onclick=()=>{moving=!moving;applyMotion()}
+reduce.addEventListener('change',()=>{moving=!reduce.matches;applyMotion()})
+applyMotion()
+for(const region of [$('#home'),$('footer')]){
+ const wave=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ wave.setAttribute('class','current')
+ wave.setAttribute('aria-hidden','true')
+ wave.setAttribute('viewBox','0 0 1440 800')
+ wave.setAttribute('preserveAspectRatio','none')
+ wave.innerHTML=[0,1].map(i=>'<g>'+Array.from({length:15},(_,n)=>{
+ const k=n*7+i*3
+ return '<path d="M -300 '+(440+k)+' C 150 '+(1270-k*2)+' 570 '+(570+k*2)+' 937 '+(480+k)+' S 1360 '+(40-k*3)+' 1770 '+(310+k)+'"/>'
+ }).join('')+'</g>').join('')
+ region.prepend(wave)
+}
+const revealObserver=new IntersectionObserver(entries=>{
+ let stagger=0
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue
+  const el=entry.target
+  revealObserver.unobserve(el)
+  el.classList.add('seen')
+  if(!moving||reduce.matches||el.contains(document.activeElement))continue
+  if(window.motionReveal&&el.matches('h3'))window.motionReveal(el)
+  else el.animate([{opacity:.15,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:580,delay:Math.min(4,stagger++)*60,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'})
+ }
+},{threshold:0,rootMargin:'0px 0px -3% 0px'})
+document.querySelectorAll('h3,#skills,#about p,#cases details,#demo>div,#experience article,#contactForm,.stats div').forEach(el=>revealObserver.observe(el))
+const observeCards=()=>document.querySelectorAll('#grid article').forEach(card=>revealObserver.observe(card))
+new MutationObserver(changes=>{
+ for(const change of changes)for(const el of change.removedNodes)if(el.nodeType===1)revealObserver.unobserve(el)
+ observeCards()
+}).observe($('#grid'),{childList:true})
+observeCards()
+function tagOrder(){document.querySelectorAll('#panel span').forEach((el,i)=>el.style.setProperty('--n',i))}
+new MutationObserver(tagOrder).observe($('#panel'),{childList:true})
+tagOrder()
+const progress=$('.reading')
+function updateProgress(){
+ progress.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,page.scrollHeight-innerHeight)))+')'
+}
+addEventListener('scroll',updateProgress,{passive:true})
+new ResizeObserver(updateProgress).observe(document.body)
+updateProgress()
