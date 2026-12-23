@@ -126,55 +126,85 @@ $('#view').onclick=()=>{
  $('#view').textContent=active?'Grid view ⊞':'List view ☷'
 }
 
-// A twisted ring built from shaded, depth-sorted strips.
+// Particle planet, double helix and spiral galaxy in a shared 3D coordinate system.
 const canvas=$('#visual canvas'),ctx=canvas.getContext('2d'),pause=$('#motion')
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let moving=!reduce.matches,form=0,phase=.35,tilt=0,target=0,visible=false,frame=0,last=0
-const tau=2*Math.PI
-function draw(){
- const strips=[],n=162
- const lobes=[3,4,2][form]
- const angle=.62+tilt,ca=Math.cos(angle),sa=Math.sin(angle)
- for(let i=0;i<n;i++){
-  const t=i*tau/n,u=lobes*t+phase*2,c=Math.cos(t+phase*.22),s=Math.sin(t+phase*.22)
-  const radius=283+43*Math.cos(u),z=106*Math.sin(u)
-  const twist=u*.5+phase
-  const a=110*Math.cos(twist),b=110*Math.sin(twist)
-  const x=radius*c,y=radius*s
-  const points=[]
-  for(const [k,h] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
-   const dr=k*a-h*b*.62,dz=k*b+h*a*.62
-   const px=x+dr*c,py=(y+dr*s)*ca-(z+dz)*sa
-   points.push([px,py])
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),tau=Math.PI*2
+const names=['Particle planet','Double helix','Spiral galaxy']
+const count=3200
+const dots=Array.from({length:count},(_,i)=>{
+ const u=(i+.5)/count,y=2*u-1,r=Math.sqrt(1-y*y),a=i*2.39996323
+ const spiral=Math.sqrt(u)*398,arm=7*u+i%3*tau/3+Math.sin(i*73)*.29
+ const h=6*Math.PI*u+(i%2)*Math.PI,rad=145+Math.sin(i*29)*28
+ return [
+ [r*Math.cos(a)*298,y*298,r*Math.sin(a)*298],
+ [Math.cos(h)*rad,y*374,Math.sin(h)*rad],
+ [Math.cos(arm)*spiral,Math.sin(i*11)*33,Math.sin(arm)*spiral]
+ ]
+})
+let moving=!reduce.matches,form=0,time=0,tilt=0,target=0,visible=false,frame=0,last=0
+const weights=[1,0,0]
+function circle(x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()
+}
+function orbit(front){
+ for(let i=0;i<3;i++){
+  const angle=[-.47,.82,-.98][i]+tilt*.35
+  const rx=[459,381,420][i],ry=[110,168,202][i],a=time*(.73+i*.14)+[.45,3.3,2.1][i]
+  ctx.save();ctx.rotate(angle)
+  ctx.lineWidth=i===0?2.3:1.25
+  ctx.strokeStyle=front?'#26232ae0':'#70382066'
+  ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,front?0:Math.PI,front?Math.PI:tau);ctx.stroke()
+  if((Math.sin(a)>=0)===front){
+   const x=rx*Math.cos(a),y=ry*Math.sin(a),r=[23,13,17][i]
+   const g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r)
+   g.addColorStop(0,i===1?'#ffb260':'#686576');g.addColorStop(1,i===1?'#e13908':'#14121b')
+   circle(x,y,r+4,'#faf8f2');circle(x,y,r,g)
   }
-  strips.push({points,d:y*sa+z*ca,l:.5+.5*Math.sin(t*2+phase+Math.sin(u))})
+  ctx.restore()
  }
- ctx.clearRect(0,0,1000,1000)
- ctx.save();ctx.translate(500,500);ctx.rotate(-.38)
- strips.sort((a,b)=>a.d-b.d)
- for(const {points,d,l} of strips){
-  const g=ctx.createLinearGradient(...points[0],...points[2])
-  g.addColorStop(0,'hsl('+ (8+18*l)+' 100% '+(55+17*l)+'%)')
-  g.addColorStop(.48,'hsl(12 97% '+(45+l*11+d*.018)+'%)')
-  g.addColorStop(1,'hsl(348 90% '+(16+21*l)+'%)')
-  ctx.fillStyle=g;ctx.strokeStyle='rgba(77,13,11,.5)';ctx.lineWidth=1.2
-  ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fill();ctx.stroke()
+}
+const palette=Array.from({length:80},(_,i)=>'hsl('+(5+i*.24)+' 94% '+(30+i*.45)+'%)')
+function draw(){
+ ctx.clearRect(0,0,1000,1000);ctx.save();ctx.translate(500,500)
+ orbit(false)
+ ctx.rotate(-.29+tilt*.3)
+ const a=time*.44+tilt,ca=Math.cos(a),sa=Math.sin(a),pitch=.32+weights[2]*.31+tilt*.42
+ const cp=Math.cos(pitch),sp=Math.sin(pitch),[w,b,c]=weights
+ ctx.globalAlpha=w
+ const glow=ctx.createRadialGradient(-128,-160,12,0,0,298)
+ glow.addColorStop(0,'#ffbc63');glow.addColorStop(.5,'#ff6630');glow.addColorStop(.85,'#e64317');glow.addColorStop(1,'#ad270c')
+ circle(0,0,296,glow);ctx.globalAlpha=1
+ for(const [p,q,s] of dots){
+  const X=p[0]*w+q[0]*b+s[0]*c,Y=p[1]*w+q[1]*b+s[1]*c,Z=p[2]*w+q[2]*b+s[2]*c
+  const x=X*ca+Z*sa,d=Z*ca-X*sa,y=Y*cp-d*sp,z=Y*sp+d*cp
+  if(z<0&&w>.98)continue
+  const light=Math.max(0,Math.min(79,Math.floor((z+320-x*.35-y*.4)*.1)))
+  const size=2.6+z*.004+1.6*w
+  circle(x,y,size,w>.6?'rgba(255,243,208,.77)':palette[light])
  }
- ctx.restore()
+ ctx.restore();ctx.save();ctx.translate(500,500);orbit(true);ctx.restore()
 }
 function loop(now){
- if(now-last>40){phase+=.009;tilt+=(target-tilt)*.09;draw();last=now}
+ const dt=Math.min(.06,(now-last)/1000)
+ if(dt>=.03){
+  time+=dt;last=now;tilt+=(target-tilt)*.1
+  weights.forEach((v,i)=>weights[i]+=((i===form?1:0)-v)*.13)
+  draw()
+ }
  frame=requestAnimationFrame(loop)
 }
 function syncArt(){
- cancelAnimationFrame(frame)
+ cancelAnimationFrame(frame);draw()
  pause.textContent=moving?'Pause motion':'Play motion'
  if(visible&&moving&&!document.hidden)frame=requestAnimationFrame(loop)
- else draw()
 }
 pause.onclick=()=>{moving=!moving;syncArt()}
-$('#shape').onclick=()=>{form=(form+1)%3;phase+=.7;draw()}
-canvas.onpointermove=e=>{target=(e.offsetX/canvas.clientWidth-.5)*.7}
+$('#shape').onclick=()=>{
+ form=(form+1)%3
+ canvas.setAttribute('aria-label',names[form])
+ if(!moving){weights.fill(0);weights[form]=1;draw()}
+}
+canvas.onpointermove=e=>target=(e.offsetX/canvas.clientWidth-.5)*1.35
 canvas.onpointerleave=()=>target=0
 document.addEventListener('visibilitychange',syncArt)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncArt()}).observe(canvas)
