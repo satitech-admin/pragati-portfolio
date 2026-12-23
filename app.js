@@ -82,7 +82,7 @@ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash
 addEventListener('scroll',highlight,{passive:true});highlight()
 
 const records = [
- [19,'Full-stack application','Booking a gym class','Members need to find an open class and reserve a spot. Trainers and administrators need different views of the same schedule.','I built a filterable schedule in Next.js and connected it to Express booking routes that check capacity. The platform also includes JWT authentication, member and trainer dashboards, and Razorpay checkout.','Next.js · Express · MongoDB · Razorpay','Try the booking demo','#home'],
+ [19,'Full-stack application','Booking a gym class','Members need to find an open class and reserve a spot. Trainers and administrators need different views of the same schedule.','I built a filterable schedule in Next.js and connected it to Express booking routes that check capacity. The platform also includes JWT authentication, member and trainer dashboards, and Razorpay checkout.','Next.js · Express · MongoDB · Razorpay','Try the booking demo','#demo'],
  [0,'Company contribution','School admissions','Parents need a way to enquire about admission while viewing the school website.','I contributed Next.js pages, styles and the enquiry API for Unique Higher Secondary School. My contribution also included ERP source files.','Next.js · API integration · CSS','Visit the school website',sites[0]],
  [21,'Cloud application','Processing video uploads','A media application needs to store original files and convert them into formats that can be played back.','I developed Node.js upload and conversion APIs. S3 stores the media, Lambda and MediaConvert handle processing, and PostgreSQL keeps the records. The application runs on EC2.','Node.js · PostgreSQL · AWS','Ask about this project','mailto:pragatipardhi03@gmail.com?subject=Media%20processing']
 ]
@@ -119,3 +119,63 @@ $('#classes').onclick=e=>{
 }
 $('#reset').onclick=()=>{day=0;reservations.clear();schedule();$('#feedback').textContent='Demo reset. No real bookings are made.'}
 schedule()
+
+$('#view').onclick=()=>{
+ const active=$('#grid').classList.toggle('rows')
+ $('#view').setAttribute('aria-pressed',active)
+ $('#view').textContent=active?'Grid view ⊞':'List view ☷'
+}
+
+// A twisted ring built from shaded, depth-sorted strips.
+const canvas=$('#visual canvas'),ctx=canvas.getContext('2d'),pause=$('#motion')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let moving=!reduce.matches,form=0,phase=.35,tilt=0,target=0,visible=false,frame=0,last=0
+const tau=2*Math.PI
+function draw(){
+ const strips=[],n=162
+ const lobes=[3,4,2][form]
+ const angle=.62+tilt,ca=Math.cos(angle),sa=Math.sin(angle)
+ for(let i=0;i<n;i++){
+  const t=i*tau/n,u=lobes*t+phase*2,c=Math.cos(t+phase*.22),s=Math.sin(t+phase*.22)
+  const radius=283+43*Math.cos(u),z=106*Math.sin(u)
+  const twist=u*.5+phase
+  const a=110*Math.cos(twist),b=110*Math.sin(twist)
+  const x=radius*c,y=radius*s
+  const points=[]
+  for(const [k,h] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+   const dr=k*a-h*b*.62,dz=k*b+h*a*.62
+   const px=x+dr*c,py=(y+dr*s)*ca-(z+dz)*sa
+   points.push([px,py])
+  }
+  strips.push({points,d:y*sa+z*ca,l:.5+.5*Math.sin(t*2+phase+Math.sin(u))})
+ }
+ ctx.clearRect(0,0,1000,1000)
+ ctx.save();ctx.translate(500,500);ctx.rotate(-.38)
+ strips.sort((a,b)=>a.d-b.d)
+ for(const {points,d,l} of strips){
+  const g=ctx.createLinearGradient(...points[0],...points[2])
+  g.addColorStop(0,'hsl('+ (8+18*l)+' 100% '+(55+17*l)+'%)')
+  g.addColorStop(.48,'hsl(12 97% '+(45+l*11+d*.018)+'%)')
+  g.addColorStop(1,'hsl(348 90% '+(16+21*l)+'%)')
+  ctx.fillStyle=g;ctx.strokeStyle='rgba(77,13,11,.5)';ctx.lineWidth=1.2
+  ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fill();ctx.stroke()
+ }
+ ctx.restore()
+}
+function loop(now){
+ if(now-last>40){phase+=.009;tilt+=(target-tilt)*.09;draw();last=now}
+ frame=requestAnimationFrame(loop)
+}
+function syncArt(){
+ cancelAnimationFrame(frame)
+ pause.textContent=moving?'Pause motion':'Play motion'
+ if(visible&&moving&&!document.hidden)frame=requestAnimationFrame(loop)
+ else draw()
+}
+pause.onclick=()=>{moving=!moving;syncArt()}
+$('#shape').onclick=()=>{form=(form+1)%3;phase+=.7;draw()}
+canvas.onpointermove=e=>{target=(e.offsetX/canvas.clientWidth-.5)*.7}
+canvas.onpointerleave=()=>target=0
+document.addEventListener('visibilitychange',syncArt)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncArt()}).observe(canvas)
+syncArt()

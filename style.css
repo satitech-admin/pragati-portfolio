@@ -145,3 +145,67 @@ summary{grid-template-columns:24px 1fr 20px;gap:8px;padding:18px 0}summary span:
 @media(max-width:480px){h1{font-size:11.6vw}}
 @media(prefers-reduced-motion:reduce){.intro,.detail{animation:none}}
 #track:hover{animation-play-state:paused}
+
+/* Paper, ink and vermilion */
+:root{--ink:#201f21;--green:#b63418;--line:#dbd6cc;--paper:#faf8f2}
+header{background:#faf8f2f5}
+.brand b{font:normal 36px/1 Arial;background:none;color:#e9471d;letter-spacing:0;padding:0}
+.brand{letter-spacing:-.06em;gap:6px}
+#home{background:var(--paper)}
+.wrap{width:min(1240px,89%)}
+.intro{padding-block:28px 42px;gap:2%;grid-template-columns:1fr 1fr}
+.intro small:before{content:'';display:inline-block;width:29px;height:1px;vertical-align:middle;background:currentColor;margin-right:12px}
+h1{font-size:clamp(86px,9.7vw,150px);letter-spacing:-.09em;font-weight:700;line-height:.87;margin:30px 0}
+h1 em{font:italic 1.02em/.93 'DM Serif Display',Georgia;color:#e1431c;display:block;letter-spacing:-.065em}
+h2{font-weight:600}
+p,.stats,.session time,.session span,#feedback,summary span{color:#504c48}
+.intro p a,.repo{color:var(--green);font-size:inherit;text-decoration:underline;text-underline-offset:4px}
+.actions .pill:first-child,header .pill,#more{background:var(--ink);color:white}
+.actions .pill:hover,header .pill:hover,#more:hover{background:#be3919}
+.outline{background:transparent;border-color:#aaa298}
+#visual{margin:0;position:relative;min-width:0}
+canvas{width:100%;height:auto;display:block}
+figcaption{display:flex;justify-content:center;gap:26px;position:absolute;bottom:0;left:0;right:0}
+figcaption button{font-size:13px;padding:8px;color:#514941}
+.stats{border-color:#bdb8ae}
+.stats div+div{border-color:#cdc6ba}
+.strip{background:#242122;padding:18px 0}
+#track span:after{color:#ff6034}
+.tint,footer{background:#f0ece3}
+#skills,form{border-radius:3px;background:var(--paper)}
+#panel span{color:#592916;background:#f6e6da}
+#experience article{border-color:#ddcaba}
+#experience article:before{background:#e1431c}
+#ysdfi{scroll-margin-top:18px}
+#ysdfi h4+p{margin-top:-6px}
+#demo{align-items:center;margin-top:55px;padding-top:55px;border-top:1px solid var(--line)}
+.showcase{background:#292425;border-radius:12px;box-shadow:none}
+.showcase:before,.showcase:after{background:repeating-radial-gradient(ellipse at center,transparent 0 12px,#ffaa7245 13px,transparent 14px)}
+.demoTop a,.demoTop button{color:#ffbd9e}
+.deskHeader small,.session button{background:#ffdfcd}
+#days{background:#f5f2ec}
+#days [aria-pressed=true]{background:#242122}
+#days button:hover{color:#b54c22}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#view{white-space:nowrap}
+#grid .cover{background:linear-gradient(127deg,#322822,#6d2819);color:#ffd9c3;border-radius:4px}
+#grid article:nth-child(3n+2) .cover{background:repeating-linear-gradient(125deg,#282324 0 14px,#3d3234 15px 16px)}
+#grid article:nth-child(3n) .cover{background:#f4d7c6;color:#82251b}
+#grid.rows{display:block}
+#grid.rows article{display:grid;grid-template-columns:1fr 1.25fr auto;gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.rows article>a,.rows .cover,.rows article small{display:none}
+#grid.rows h4,#grid.rows p,.rows .links{margin:0}
+.rows .links{border:0;flex-wrap:wrap}
+@media(max-width:1000px){.intro{padding-block:50px}figcaption{bottom:-18px}#grid.rows article{grid-template-columns:1fr 1fr}.rows .links{grid-column:1/-1;padding:0}}
+@media(max-width:850px){
+.intro{grid-template-columns:1fr;gap:6px;padding-block:44px 24px}
+h1{font-size:clamp(45px,12.25vw,80px);margin:20px 0;line-height:1.07}
+h1 em{display:inline}
+#visual{width:min(100%,420px);margin:auto}
+figcaption{position:static;gap:12px;margin-top:-12px}
+#grid.rows article{grid-template-columns:1fr;gap:10px}
+.tools{align-items:flex-start;flex-direction:column;gap:0}
+#view{margin-bottom:18px}
+#demo{margin-top:24px;padding-top:28px}
+}
+@media(max-width:410px){.brand b{font-size:27px;width:26px}.brand{font-size:15px}.intro p{margin-bottom:12px}.intro .actions{margin-block:18px}}
