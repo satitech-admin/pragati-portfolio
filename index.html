@@ -2,36 +2,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pragati Pardhi — Full-Stack Web Developer</title>
 <meta name="description" content="Explore Pragati Pardhi’s full-stack projects, from school enquiry APIs to cloud video processing. Based in Betul, India.">
-<link rel="stylesheet" href="style.css?v=2"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=31"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
 </head><body>
 <div class="loader" aria-hidden="true">P<span>.</span></div>
-<header><div class="wrap bar"><a class="brand" href="#home">Pragati<span>.</span></a>
-<nav><a href="#home"><i class="fa-solid fa-house"></i>Home</a><a href="#about"><i class="fa-solid fa-user"></i>About</a><a href="#skills"><i class="fa-solid fa-code"></i>Skills</a><a href="#work"><i class="fa-solid fa-folder-open"></i>Projects</a><a href="#experience"><i class="fa-solid fa-briefcase"></i>Experience</a></nav>
-<a class="pill" href="#contact">Let's talk ↗</a><button id="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button></div></header>
+<header><div class="wrap bar"><a class="brand" href="#home" aria-label="Pragati Pardhi home"><b>PP</b> Pragati Pardhi</a>
+<nav id="navigation"><a href="#home">Home</a><a href="#selected">Case studies</a><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
+<a class="pill" href="#contact">Contact me ↗</a><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button></div></header>
 <main><section id="home"><div class="wrap intro">
-<small>Full-stack developer · Betul, India</small>
-<h1>Hi, I’m <em>Pragati Pardhi</em></h1>
-<p>I build websites and web applications with <strong>React, Next.js, Node.js</strong> and <strong>AWS.</strong> My work spans education, retail, sports and hospitality.</p>
-<div class="actions"><a class="pill" href="#work">View projects ↗</a><a class="pill outline" href="Pragati-Pardhi.pdf" download>Download résumé <i class="fa-solid fa-download"></i></a></div>
-<div class="stats"><div><strong>2+</strong>Years of experience</div><div><strong>24</strong>Projects</div><div><strong>19</strong>Company repositories</div></div>
-</div></section>
+<div><small><i class="fa-solid fa-location-dot"></i> Betul, India</small>
+<h1>Pragati <em>Pardhi.</em></h1>
+<h2>Full-stack web developer</h2>
+<p>I build web apps with React, Next.js and Node.js. My work includes class bookings, school enquiry forms and cloud video processing.</p>
+<div class="actions"><a class="pill" href="#selected">Explore my work ↓</a><a class="pill outline" href="Pragati-Pardhi.pdf" download>Résumé <i class="fa-solid fa-download"></i></a></div>
+<div class="social"><a href="https://github.com/pragatipardhi03"><i class="fa-brands fa-github"></i>GitHub ↗</a><a href="https://www.linkedin.com/in/pragati-pardhi-tech"><i class="fa-brands fa-linkedin"></i>LinkedIn ↗</a></div></div>
+<div class="showcase">
+<div class="demoTop"><span>01 / Gym management</span><a href="https://github.com/pragatipardhi03/gym-website" target="_blank" rel="noopener">View code ↗</a></div>
+<div class="desk">
+<div class="deskHeader"><span><i class="fa-solid fa-dumbbell"></i>Class schedule</span><small>Demo</small></div>
+<div id="days" aria-label="Sample week"></div>
+<div id="classes"></div>
+<div id="feedback" role="status">Try booking a class. Sample data only.</div>
+</div>
+<div class="demoTop"><span>Next.js &nbsp; / &nbsp; Express &nbsp; / &nbsp; MongoDB</span><button id="reset">↺ Reset</button></div>
+</div></div>
+<div class="wrap stats"><div><strong>2+</strong> Years of experience</div><div><strong>24</strong> Portfolio projects</div><div><strong>19</strong> Company repositories</div></div>
+</section>
 <div class="strip"><div id="track"></div></div>
-<div class="tint"><section id="about" class="wrap block split"><div><small>About me</small><h3>About <em>me</em></h3>
-<p>I'm Pragati, a developer based in Betul, Madhya Pradesh. Over two years of freelance and internship work, I’ve built shopping carts, dashboards and booking tools. At Maa Sati Technologies, I’ve contributed to 19 company repositories.</p>
+<section class="wrap block" id="selected"><small>Selected work</small><h3>Project <em>case studies</em></h3>
+<div id="cases"></div></section><section class="wrap block" id="work"><small>Browse all 24</small><h3>All <em>projects</em></h3>
+<label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search projects or technologies" aria-label="Search projects or technologies"></label><div id="filters"></div><div id="grid" aria-live="polite"></div><button id="more"></button></section>
+<div class="tint"><section id="about" class="wrap block split"><div><small>Background</small><h3>About <em>me</em></h3>
+<p>I'm Pragati, a developer based in Betul, Madhya Pradesh. Through internships and freelance work, I’ve built shopping carts, dashboards and booking tools. At Maa Sati Technologies, I work across frontend development, API integration and deployment. I’m also pursuing an MBA in Information Technology at RGPV, Bhopal.</p>
 <p>I speak Hindi, English and Marathi.</p></div>
 <div id="skills"><small>Technical skills</small><div id="tabs"></div><div id="panel" aria-live="polite"></div></div></section></div>
-<section class="wrap block" id="work"><small>Project archive / 24</small><h3>My <em>projects</em></h3>
-<label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search projects or technologies" aria-label="Search projects or technologies"></label><div id="filters"></div><div id="grid" aria-live="polite"></div><button id="more"></button></section>
 <section class="wrap block split" id="experience"><div><small>Career & education</small><h3>Experience</h3></div><div>
-<article><small>Present</small><h4>Maa Sati Technologies</h4><strong>Web Developer · Freelance experience</strong><p>I work on school websites, enquiry APIs and deployment updates. My freelance work with Maa Sati also covers responsive layouts and site maintenance.</p></article>
+<article><small>Present</small><h4>Maa Sati Technologies</h4><strong>Web Developer · Including freelance projects</strong><p>I contributed to 19 company repositories. For Unique School, I worked on Next.js pages and the enquiry API. For YSDA, I revised the football page and its media. I also fixed broken image paths in the company portfolio on GitHub Pages.</p></article>
 <article><small>Internship</small><h4>AIW Programming Institute</h4><strong>Frontend Developer Intern</strong><p>I built sign-in screens, product filters and shopping carts, connected APIs and fixed layout issues across devices.</p></article>
 <article><small>1 year · alongside internship</small><h4>Freelance Web Developer</h4><p>I developed billing tools, product management features and dashboards backed by databases.</p></article>
 <article><h4>Education</h4><p>MBA in Information Technology · Pursuing<br>RGPV, Bhopal</p><p>BCA · 2023 intake<br>PMCOE Govt. Jaywanti Haksar PG College, Betul</p><h4>Certifications</h4><p>Full-Stack Developer · Java Programming · Web Developer (AIW Institute) · Frontend Developer · ChatGPT Bootcamp (LetsUpgrade)</p></article></div></section>
 </main><footer id="contact"><div class="wrap block"><div class="split"><div><small>Contact</small><h3>Let's <em>talk.</em></h3><a href="mailto:pragatipardhi03@gmail.com">pragatipardhi03@gmail.com ↗</a><br><br><a href="tel:+916268220931">+91 62682 20931</a><div class="social"><a href="https://github.com/pragatipardhi03"><i class="fa-brands fa-github"></i> GitHub</a><a href="https://www.linkedin.com/in/pragati-pardhi-tech"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></div></div>
-<form><label>Your name<input required name="sender" maxlength="80"></label><label>Email<input required type="email" name="email"></label><label>Message<textarea required name="message" maxlength="1200" rows="4"></textarea></label><button class="pill">Open email draft ↗</button></form></div><hr><div class="bar">© Pragati Pardhi <a href="#home">Back to top ↑</a></div></div></footer>
+<form id="contactForm"><label>Your name<input required name="sender" maxlength="80"></label><label>Email<input required type="email" name="email"></label><label>Message<textarea required name="message" maxlength="1200" rows="4"></textarea></label><button class="pill">Open email draft ↗</button></form></div><hr><div class="bar">© Pragati Pardhi <a href="#home">Back to top ↑</a></div></div></footer>
 <dialog><button aria-label="Close">×</button><div></div></dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=31"></script>
 <script type="module">
 import {animate,inView} from 'https://esm.sh/framer-motion@12.23.12?bundle';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){

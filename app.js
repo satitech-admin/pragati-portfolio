@@ -38,7 +38,7 @@ function link(url,name){return url?'<a href="'+url+'" target="_blank" rel="noope
 const photos={"0":"https://unique-school-preview.vercel.app/school-media/campus/classroom-study.webp","6":"https://satitech-official.github.io/DS-Agro-website/resort/resort-aerial-three.webp","7":"https://images.pexels.com/photos/31280579/pexels-photo-31280579.jpeg?auto=compress&cs=tinysrgb&w=2200","8":"https://satitech-official.github.io/roof-and-more-website/images/official/commercial-office-project-01.jpg","9":"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=88","10":"https://satitech-official.github.io/trioak-furniture-website/images/real/living-room.jpg","11":"https://satitech-admin.github.io/celebrationPoint-cafe-website/assets/cpcake3.jpeg","14":"https://satitech-official.github.io/cafe-pachmarhi/cafe-04.jpg","15":"https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80","16":"https://images.pexels.com/photos/33466692/pexels-photo-33466692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=2000","17":"https://images.pexels.com/videos/30093012/pexels-photo-30093012.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920","18":"https://images.pexels.com/photos/36766850/pexels-photo-36766850.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1600"}
 const search=$('.search input')
 function render(){
-const order=[9,16,10,0,7,17]
+const order=[0,19,16,10,9,21]
 const selected=[...order,...projects.map((_,i)=>i).filter(i=>!order.includes(i))].filter(i=>(category==='All'||projects[i][1]===category)&&projects[i].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 $('#grid').innerHTML=selected.slice(0,limit).map(i=>{
 const [name,type,icon,info]=projects[i]
@@ -69,7 +69,7 @@ buttons($('#tabs'),Object.keys(skills),key=>{
 const [name,desc,tech]=skills[key]
 $('#panel').innerHTML='<h4>'+name+'</h4><p>'+desc+'</p>'+tech.split(',').map(t=>'<span>'+t+'</span>').join('')
 })
-$('form').onsubmit=e=>{
+$('#contactForm').onsubmit=e=>{
 e.preventDefault()
 const d=new FormData(e.target)
 location.href='mailto:pragatipardhi03@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+d.get('sender'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('sender')+'\n'+d.get('email'))
@@ -80,3 +80,42 @@ document.querySelectorAll('nav a').forEach(a=>{if($(a.hash).getBoundingClientRec
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
 }
 addEventListener('scroll',highlight,{passive:true});highlight()
+
+const records = [
+ [19,'Full-stack application','Booking a gym class','Members need to find an open class and reserve a spot. Trainers and administrators need different views of the same schedule.','I built a filterable schedule in Next.js and connected it to Express booking routes that check capacity. The platform also includes JWT authentication, member and trainer dashboards, and Razorpay checkout.','Next.js · Express · MongoDB · Razorpay','Try the booking demo','#home'],
+ [0,'Company contribution','School admissions','Parents need a way to enquire about admission while viewing the school website.','I contributed Next.js pages, styles and the enquiry API for Unique Higher Secondary School. My contribution also included ERP source files.','Next.js · API integration · CSS','Visit the school website',sites[0]],
+ [21,'Cloud application','Processing video uploads','A media application needs to store original files and convert them into formats that can be played back.','I developed Node.js upload and conversion APIs. S3 stores the media, Lambda and MediaConvert handle processing, and PostgreSQL keeps the records. The application runs on EC2.','Node.js · PostgreSQL · AWS','Ask about this project','mailto:pragatipardhi03@gmail.com?subject=Media%20processing']
+]
+$('#cases').innerHTML=records.map(([id,type,title,problem,role,stack,cta,url],i)=>
+'<details '+(i===0?'open':'')+'><summary><span>0'+(i+1)+'</span><strong>'+title+'</strong><span>'+type+'</span></summary><div class="detail"><div><small>Use case</small><p>'+problem+'</p></div><div><small>My contribution</small><p>'+role+'</p><strong>'+stack+'</strong><div class="links"><a href="'+url+'">'+cta+' ↗</a>'+link(sources[id],'GitHub')+'</div></div></div></details>').join('')
+
+const week=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+let day=0
+const reservations=new Set()
+const sessions=['Strength','Yoga flow','Indoor cycling','Core training','Pilates','Boxing','Mobility']
+function schedule(){
+ Array.from($('#days').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===day))
+ $('#classes').innerHTML=['07:00 AM','10:30 AM','05:00 PM'].map((time,i)=>{
+ const key=day+'-'+i,chosen=reservations.has(key),spots=[3,1,0,5,2,4,6][(day+i)%7]-Number(chosen)
+ const title=sessions[(day+i)%7]
+ return '<div class="session"><time>'+time+'</time><div><strong>'+title+'</strong><span>'+(spots===0?'No spots left':spots+' spot'+(spots===1?'':'s')+' left')+'</span></div><button data-slot="'+i+'" aria-label="'+(chosen?'Cancel':spots?'Book':'Full')+' '+title+'" '+(chosen?'class="chosen"':spots?'':'disabled')+'>'+(chosen?'Cancel':spots?'Book +':'Full')+'</button></div>'
+ }).join('')
+}
+week.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{day=i;schedule();$('#feedback').textContent=name+' · Choose a class to try the booking flow.'}
+ $('#days').append(b)
+})
+$('#classes').onclick=e=>{
+ const slot=e.target.dataset.slot
+ if(slot===undefined||e.target.disabled)return
+ const key=day+'-'+slot
+ if(reservations.has(key))reservations.delete(key)
+ else reservations.add(key)
+ schedule()
+ $('#feedback').textContent='Demo · '+sessions[(day+Number(slot))%7]+(reservations.has(key)?' booked for ':' cancelled for ')+week[day]+'.'
+ $('#classes button[data-slot="'+slot+'"]').focus({preventScroll:true})
+}
+$('#reset').onclick=()=>{day=0;reservations.clear();schedule();$('#feedback').textContent='Demo reset. No real bookings are made.'}
+schedule()
