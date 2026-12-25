@@ -152,18 +152,18 @@ function orbit(front){
   const rx=[459,381,420][i],ry=[110,168,202][i],a=time*(.73+i*.14)+[.45,3.3,2.1][i]
   ctx.save();ctx.rotate(angle)
   ctx.lineWidth=i===0?2.3:1.25
-  ctx.strokeStyle=front?'#26232ae0':'#70382066'
+  ctx.strokeStyle=front?'#30251Fe0':'#53643B77'
   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,front?0:Math.PI,front?Math.PI:tau);ctx.stroke()
   if((Math.sin(a)>=0)===front){
    const x=rx*Math.cos(a),y=ry*Math.sin(a),r=[23,13,17][i]
    const g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r)
-   g.addColorStop(0,i===1?'#ffb260':'#686576');g.addColorStop(1,i===1?'#e13908':'#14121b')
-   circle(x,y,r+4,'#faf8f2');circle(x,y,r,g)
+   g.addColorStop(0,i===1?'#D6E8A5':'#829460');g.addColorStop(1,i===1?'#4D6035':'#30251F')
+   circle(x,y,r+4,'#F5F5E9');circle(x,y,r,g)
   }
   ctx.restore()
  }
 }
-const palette=Array.from({length:80},(_,i)=>'hsl('+(5+i*.24)+' 94% '+(30+i*.45)+'%)')
+const palette=Array.from({length:80},(_,i)=>'hsl('+(72+i*.18)+' 32% '+(21+i*.46)+'%)')
 function draw(){
  ctx.clearRect(0,0,1000,1000);ctx.save();ctx.translate(500,500)
  orbit(false)
@@ -172,7 +172,7 @@ function draw(){
  const cp=Math.cos(pitch),sp=Math.sin(pitch),[w,b,c]=weights
  ctx.globalAlpha=w
  const glow=ctx.createRadialGradient(-128,-160,12,0,0,298)
- glow.addColorStop(0,'#ffbc63');glow.addColorStop(.5,'#ff6630');glow.addColorStop(.85,'#e64317');glow.addColorStop(1,'#ad270c')
+ glow.addColorStop(0,'#D6E8A5');glow.addColorStop(.5,'#829460');glow.addColorStop(.85,'#4D6035');glow.addColorStop(1,'#3D482C')
  circle(0,0,296,glow);ctx.globalAlpha=1
  for(const [p,q,s] of dots){
   const X=p[0]*w+q[0]*b+s[0]*c,Y=p[1]*w+q[1]*b+s[1]*c,Z=p[2]*w+q[2]*b+s[2]*c
@@ -180,7 +180,7 @@ function draw(){
   if(z<0&&w>.98)continue
   const light=Math.max(0,Math.min(79,Math.floor((z+320-x*.35-y*.4)*.1)))
   const size=2.6+z*.004+1.6*w
-  circle(x,y,size,w>.6?'rgba(255,243,208,.77)':palette[light])
+  circle(x,y,size,w>.6?'rgba(245,245,233,.86)':palette[light])
  }
  ctx.restore();ctx.save();ctx.translate(500,500);orbit(true);ctx.restore()
 }
