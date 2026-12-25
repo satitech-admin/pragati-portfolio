@@ -262,3 +262,42 @@ header .pill:hover,.actions .pill:first-child:hover,#more:hover,#filters [aria-p
 input:focus,textarea:focus{border-color:var(--matcha)}
 #track span:after,.demoTop a,.demoTop button{color:var(--accent)}
 footer{background:linear-gradient(120deg,#E7ECD7,#EFF2DE)}
+
+/* Section accents and interaction feedback */
+nav a,.links a,#view{white-space:nowrap}
+nav i,.social i,.links i,#tabs i,#filters i,.repo i,.pill i{transition:transform .28s}
+nav a:hover i,.social a:hover i,.links a:hover i,#tabs button:hover i,#filters button:hover i,.pill:hover i,.repo:hover i{transform:translateY(-2px) rotate(-9deg)}
+.pill i{margin:0}
+.block small i,#experience h4 i,#contactForm i{color:var(--green);margin-right:10px}
+#contactForm .pill i{color:inherit;margin:0}
+#experience h4 i{font-size:.78em;width:1.3em}
+#track i{margin-right:11px;color:var(--accent)}
+#cases summary span:first-child{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:42px;aspect-ratio:1;border-radius:50%;font-size:17px;transition:.3s}
+#cases summary i{margin:0}
+#cases details[open] summary span:first-child{background:var(--ink);color:var(--accent);transform:rotate(-8deg)}
+#grid .links{gap:15px;flex-wrap:wrap}
+#grid .links a,#grid .links button{font-size:13px}
+#contactForm label,.search{display:block}
+#contactForm label:focus-within i{transform:scale(1.12)}
+#contactForm label i{transition:transform .25s}
+.stats strong{font-variant-numeric:tabular-nums;min-width:1.3em;text-align:center}
+.block>small.seen i,.block .split small.seen i,#experience article.seen h4 i,#about small.seen i{animation:iconIn .72s ease-out both}
+h3.seen em{position:relative;display:inline-block}
+h3.seen em:after{content:'';position:absolute;bottom:-.09em;height:.055em;border-radius:10px;left:3%;right:0;background:var(--matcha);transform-origin:left;animation:inkLine .8s .25s both}
+.session{animation:rowEnter .36s calc(var(--row)*45ms) backwards}
+.session .chosen{animation:iconIn .42s ease-out}
+#grid article.seen .cover img{animation:cropIn .85s cubic-bezier(.2,.8,.2,1)}
+#grid .cover i{transition:transform .4s}
+#grid article:hover .cover i{transform:scale(1.18) rotate(-8deg)}
+#days button{transition:background .25s,color .25s}
+#panel h4,#panel p,nav.open{animation:rowEnter .32s}
+#contactForm label:focus-within{color:var(--green)}
+@keyframes iconIn{0%{opacity:0;transform:scale(.55) rotate(-20deg)}65%{transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes rowEnter{from{opacity:0;transform:translateY(9px)}}
+@keyframes inkLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cropIn{from{clip-path:inset(0 0 25% 0);scale:1.08}to{clip-path:inset(0);scale:1}}
+@media(min-width:851px) and (max-width:1100px){nav a i{display:none!important}nav{gap:14px}.bar{gap:10px}}
+@media(max-width:850px){#cases summary{grid-template-columns:36px 1fr 20px}#cases summary span:first-child{width:32px;font-size:14px}nav.open i{display:inline-block;width:20px}#filters i,#tabs i{margin-right:5px}#experience{overflow:clip}}
+@media(max-width:420px){header .pill i{display:none}#tabs button{flex:1 0 40%}#contact .split>div>a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}}
+html.still *::before,html.still *::after{animation:none!important;transition:none!important}

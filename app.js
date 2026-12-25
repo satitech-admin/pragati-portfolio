@@ -1,3 +1,8 @@
+function glyph(name,brand=false){
+ return '<i aria-hidden="true" class="fa-'+(brand?'brands':'solid')+' fa-'+name+'"></i>'
+}
+const techMarks={React:'react','Next.js':'code','TypeScript':'file-code','Node.js':'node-js',Python:'python',Laravel:'laravel',PostgreSQL:'database',AWS:'aws'}
+const marks={Overview:'layer-group',Frontend:'desktop',Backend:'server',Cloud:'cloud',All:'border-all',Education:'graduation-cap',Sports:'futbol',Business:'briefcase',Retail:'bag-shopping',Hospitality:'utensils',Travel:'plane',Apps:'mobile-screen-button'}
 const sources=["https://github.com/satitech-official/unique-school","https://github.com/satitech-official/Veena-vadini-scl","https://github.com/satitech-official/ysda-website",null,"https://github.com/satitech-official/satitech-showcase","https://github.com/satitech-admin/Aayat-integrated--solution-website","https://github.com/satitech-official/DS-Agro-website","https://github.com/satitech-official/mac-studio-website","https://github.com/satitech-official/roof-and-more-website","https://github.com/satitech-official/anamika-sarees-website","https://github.com/satitech-official/trioak-furniture-website","https://github.com/satitech-admin/celebrationPoint-cafe-website","https://github.com/satitech-official/chaat-adda-cafe-site","https://github.com/satitech-official/celebration-life-indore","https://github.com/satitech-official/cafe-pachmarhi","https://github.com/satitech-official/rr-tourism-website","https://github.com/satitech-official/panda-tour-travel","https://github.com/satitech-official/ASHWAMEDH--RESORT","https://github.com/satitech-official/luxury-catering-website","https://github.com/pragatipardhi03/gym-website","https://github.com/pragatipardhi03/mamaji-jeweller-website"],sites=["https://unique-school-preview.vercel.app/","https://www.veenavadinipublicschool.com/","https://ysdasports.com/","https://www.satitechnologies.com/","https://satitech-official.github.io/satitech-showcase","https://satitech-admin.github.io/Aayat-integrated--solution-website","https://satitech-official.github.io/DS-Agro-website","https://satitech-official.github.io/mac-studio-website","https://satitech-official.github.io/roof-and-more-website","https://satitech-official.github.io/anamika-sarees-website","https://satitech-official.github.io/trioak-furniture-website/","https://satitech-admin.github.io/celebrationPoint-cafe-website","https://satitech-official.github.io/chaat-adda-cafe-site","https://satitech-official.github.io/celebration-life-indore","https://satitech-official.github.io/cafe-pachmarhi","https://satitech-official.github.io/rr-tourism-website","https://satitech-official.github.io/panda-tour-travel","https://satitech-official.github.io/ASHWAMEDH--RESORT","https://satitech-official.github.io/luxury-catering-website",null,null]
 const projects=[
 ['Unique Higher Secondary School','Education','school','Developed Next.js pages, enquiry API, ERP source files and styles.'],
@@ -31,10 +36,10 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'))
 $('header').addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)})
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
 const stack=['React','Next.js','TypeScript','Node.js','Python','Laravel','PostgreSQL','AWS']
-$('#track').innerHTML=[0,1].map(i=>'<div aria-hidden="'+!!i+'">'+stack.map(s=>'<span>'+s+'</span>').join('')+'</div>').join('')
+$('#track').innerHTML=[0,1].map(i=>'<div aria-hidden="'+!!i+'">'+stack.map(s=>'<span>'+glyph(techMarks[s],['React','Node.js','Python','Laravel','AWS'].includes(s))+s+'</span>').join('')+'</div>').join('')
 const filters=$('#filters'),more=$('#more')
 let category='All',limit=6
-function link(url,name){return url?'<a href="'+url+'" target="_blank" rel="noopener">'+name+' ↗</a>':''}
+function link(url,name){return url?'<a href="'+url+'" target="_blank" rel="noopener">'+(name==='GitHub'?glyph('github',true):glyph('arrow-up-right-from-square'))+name+'</a>':''}
 const photos={"0":"https://unique-school-preview.vercel.app/school-media/campus/classroom-study.webp","6":"https://satitech-official.github.io/DS-Agro-website/resort/resort-aerial-three.webp","7":"https://images.pexels.com/photos/31280579/pexels-photo-31280579.jpeg?auto=compress&cs=tinysrgb&w=2200","8":"https://satitech-official.github.io/roof-and-more-website/images/official/commercial-office-project-01.jpg","9":"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=88","10":"https://satitech-official.github.io/trioak-furniture-website/images/real/living-room.jpg","11":"https://satitech-admin.github.io/celebrationPoint-cafe-website/assets/cpcake3.jpeg","14":"https://satitech-official.github.io/cafe-pachmarhi/cafe-04.jpg","15":"https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80","16":"https://images.pexels.com/photos/33466692/pexels-photo-33466692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=2000","17":"https://images.pexels.com/videos/30093012/pexels-photo-30093012.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920","18":"https://images.pexels.com/photos/36766850/pexels-photo-36766850.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1600"}
 const search=$('.search input')
 function render(){
@@ -43,7 +48,7 @@ const selected=[...order,...projects.map((_,i)=>i).filter(i=>!order.includes(i))
 $('#grid').innerHTML=selected.slice(0,limit).map(i=>{
 const [name,type,icon,info]=projects[i]
 const cover='<div class="cover"><i class="fa-solid fa-'+icon+'"></i>'+(photos[i]?'<img loading="lazy" alt="" src="'+photos[i]+'" onerror="this.remove()">':'')+'</div>'
-return '<article>'+(sites[i]||sources[i]?'<a aria-label="Open '+name+'" target="_blank" rel="noopener" href="'+(sites[i]||sources[i])+'">'+cover+'</a>':cover)+'<small>'+type+'</small><h4>'+name+'</h4><p>'+info+'</p><div class="links">'+link(sites[i],'View site')+link(sources[i],'GitHub')+(projects[i][4]?'<button data-id="'+i+'">Project details +</button>':'')+'</div></article>'
+return '<article>'+(sites[i]||sources[i]?'<a aria-label="Open '+name+'" target="_blank" rel="noopener" href="'+(sites[i]||sources[i])+'">'+cover+'</a>':cover)+'<small>'+type+'</small><h4>'+name+'</h4><p>'+info+'</p><div class="links">'+link(sites[i],'View site')+link(sources[i],'GitHub')+(projects[i][4]?'<button data-id="'+i+'">'+glyph('circle-info')+'Project details</button>':'')+'</div></article>'
 }).join('')||'<p>No projects match. Try another search or category.</p>'
 more.hidden=selected.length<=limit
 more.textContent='Show all '+selected.length+' projects ↓'
@@ -51,14 +56,14 @@ more.textContent='Show all '+selected.length+' projects ↓'
 search.oninput=()=>{limit=6;render()}
 function buttons(container,items,action){
 for(const s of items){
-let btn=document.createElement('button');container.append(btn);btn.textContent=s
+let btn=document.createElement('button');container.append(btn);btn.innerHTML=(marks[s]?glyph(marks[s]):'')+s
 btn.onclick=()=>{for(const b of container.children)b.setAttribute('aria-pressed',b===btn);action(s)}
 }
 container.firstChild.click()
 }
 buttons(filters,new Set(['All',...projects.map(p=>p[1])]),s=>{category=s;limit=6;render()})
 more.onclick=()=>{limit=24;render();$('#grid article:nth-child(7) a')?.focus()}
-$('#grid').onclick=e=>{let p=projects[e.target.dataset.id];if(p){$('dialog div').innerHTML='<h4>'+p[0]+'</h4><p>'+p[4]+'</p><a href="mailto:pragatipardhi03@gmail.com?subject='+encodeURIComponent(p[0])+'">Ask about this project ↗</a>';dialog.showModal()}}
+$('#grid').onclick=e=>{let p=projects[e.target.closest('button')?.dataset.id];if(p){$('dialog div').innerHTML='<h4>'+p[0]+'</h4><p>'+p[4]+'</p><a href="mailto:pragatipardhi03@gmail.com?subject='+encodeURIComponent(p[0])+'">Ask about this project ↗</a>';dialog.showModal()}}
 $('dialog button').onclick=()=>dialog.close()
 const skills={
 Overview:['Full-stack development','I connect responsive interfaces to APIs and databases, then test and deploy the application.','React,Node.js,PostgreSQL,AWS'],
@@ -87,7 +92,7 @@ const records = [
  [21,'Cloud application','Processing video uploads','A media application needs to store original files and convert them into formats that can be played back.','I developed Node.js upload and conversion APIs. S3 stores the media, Lambda and MediaConvert handle processing, and PostgreSQL keeps the records. The application runs on EC2.','Node.js · PostgreSQL · AWS','Ask about this project','mailto:pragatipardhi03@gmail.com?subject=Media%20processing']
 ]
 $('#cases').innerHTML=records.map(([id,type,title,problem,role,stack,cta,url],i)=>
-'<details '+(i===0?'open':'')+'><summary><span>0'+(i+1)+'</span><strong>'+title+'</strong><span>'+type+'</span></summary><div class="detail"><div><small>Use case</small><p>'+problem+'</p></div><div><small>My contribution</small><p>'+role+'</p><strong>'+stack+'</strong><div class="links"><a href="'+url+'">'+cta+' ↗</a>'+link(sources[id],'GitHub')+'</div></div></div></details>').join('')
+'<details '+(i===0?'open':'')+'><summary><span>'+glyph(['dumbbell','school','cloud'][i])+'</span><strong>'+title+'</strong><span>'+type+'</span></summary><div class="detail"><div><small>Use case</small><p>'+problem+'</p></div><div><small>My contribution</small><p>'+role+'</p><strong>'+stack+'</strong><div class="links"><a href="'+url+'">'+cta+' ↗</a>'+link(sources[id],'GitHub')+'</div></div></div></details>').join('')
 
 const week=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 let day=0
@@ -98,7 +103,7 @@ function schedule(){
  $('#classes').innerHTML=['07:00 AM','10:30 AM','05:00 PM'].map((time,i)=>{
  const key=day+'-'+i,chosen=reservations.has(key),spots=[3,1,0,5,2,4,6][(day+i)%7]-Number(chosen)
  const title=sessions[(day+i)%7]
- return '<div class="session"><time>'+time+'</time><div><strong>'+title+'</strong><span>'+(spots===0?'No spots left':spots+' spot'+(spots===1?'':'s')+' left')+'</span></div><button data-slot="'+i+'" aria-label="'+(chosen?'Cancel':spots?'Book':'Full')+' '+title+'" '+(chosen?'class="chosen"':spots?'':'disabled')+'>'+(chosen?'Cancel':spots?'Book +':'Full')+'</button></div>'
+ return '<div class="session" style="--row:'+i+'"><time>'+time+'</time><div><strong>'+title+'</strong><span>'+(spots===0?'No spots left':spots+' spot'+(spots===1?'':'s')+' left')+'</span></div><button data-slot="'+i+'" aria-label="'+(chosen?'Cancel':spots?'Book':'Full')+' '+title+'" '+(chosen?'class="chosen"':spots?'':'disabled')+'>'+(chosen?'Cancel':spots?'Book +':'Full')+'</button></div>'
  }).join('')
 }
 week.forEach((name,i)=>{
@@ -108,7 +113,7 @@ week.forEach((name,i)=>{
  $('#days').append(b)
 })
 $('#classes').onclick=e=>{
- const slot=e.target.dataset.slot
+ const slot=e.target.closest('button')?.dataset.slot
  if(slot===undefined||e.target.disabled)return
  const key=day+'-'+slot
  if(reservations.has(key))reservations.delete(key)
@@ -123,7 +128,7 @@ schedule()
 $('#view').onclick=()=>{
  const active=$('#grid').classList.toggle('rows')
  $('#view').setAttribute('aria-pressed',active)
- $('#view').textContent=active?'Grid view ⊞':'List view ☷'
+ $('#view').innerHTML=active?glyph('table-cells-large')+'Grid view':glyph('list')+'List view'
 }
 
 // Particle planet, double helix and spiral galaxy in a shared 3D coordinate system.
@@ -195,7 +200,7 @@ function loop(now){
 }
 function syncArt(){
  cancelAnimationFrame(frame);draw()
- pause.textContent=moving?'Pause motion':'Play motion'
+ pause.innerHTML=moving?glyph('pause')+'Pause motion':glyph('play')+'Play motion'
  if(visible&&moving&&!document.hidden)frame=requestAnimationFrame(loop)
 }
 $('#shape').onclick=()=>{
@@ -241,10 +246,13 @@ const revealObserver=new IntersectionObserver(entries=>{
   el.classList.add('seen')
   if(!moving||reduce.matches||el.contains(document.activeElement))continue
   if(window.motionReveal&&el.matches('h3'))window.motionReveal(el)
-  else el.animate([{opacity:.15,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:580,delay:Math.min(4,stagger++)*60,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'})
+  else {
+   const start=el.matches('#grid article')?'translateY(34px) scale(.96)':el.matches('#experience article,#skills')?'translateX(18px)':el.matches('summary,#cases details')?'translateX(-16px)':'translateY(24px)'
+   el.animate([{opacity:.12,transform:start},{opacity:1,transform:'none'}],{duration:650,delay:Math.min(4,stagger++)*75,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'})
+  }
  }
 },{threshold:0,rootMargin:'0px 0px -3% 0px'})
-document.querySelectorAll('h3,#skills,#about p,#cases details,#demo>div,#experience article,#contactForm,.stats div').forEach(el=>revealObserver.observe(el))
+document.querySelectorAll('h3,.block small:first-child,#skills,#about p,#cases details,#demo>div,#experience article,#experience .repo,#contactForm label,#contactForm button,footer .social,footer .bar,.stats div,.tools,.search').forEach(el=>revealObserver.observe(el))
 const observeCards=()=>document.querySelectorAll('#grid article').forEach(card=>revealObserver.observe(card))
 new MutationObserver(changes=>{
  for(const change of changes)for(const el of change.removedNodes)if(el.nodeType===1)revealObserver.unobserve(el)
@@ -261,3 +269,25 @@ function updateProgress(){
 addEventListener('scroll',updateProgress,{passive:true})
 new ResizeObserver(updateProgress).observe(document.body)
 updateProgress()
+
+const statObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue
+  const el=entry.target
+  statObserver.unobserve(el)
+  if(!moving||reduce.matches)continue
+  const original=el.textContent,goal=parseInt(original,10),start=performance.now()
+  const tick=now=>{
+   const t=Math.min(1,(now-start)/950)
+   if(!moving||t>=1){el.textContent=original;return}
+   el.textContent=Math.round(goal*(1-(1-t)**3))+(original.endsWith('+')?'+':'')
+   requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+ }
+},{threshold:.55})
+document.querySelectorAll('.stats strong').forEach(s=>statObserver.observe(s))
+const feedback=$('#feedback')
+new MutationObserver(()=>{
+ if(moving&&!reduce.matches)feedback.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320})
+}).observe(feedback,{childList:true})
